@@ -25,22 +25,22 @@ export function ChronicleShell() {
       <main id="main-content">
         <section className="series-hero">
           <div className="series-hero-copy">
-            <p className="eyebrow">The fiction of Micheal Burford</p>
+            <p className="eyebrow">A fictional travelogue · Illinois</p>
             <h1>
-              The Rock Springs
+              Welcome to
               <br />
-              <em>Chronicles</em>
+              <em>Rock Springs.</em>
             </h1>
             <p>
-              A town to explore.
-              <br />A story to step inside.
+              Every town has its secrets.
+              <br />Some are buried deeper than others.
             </p>
             <div className="hero-actions">
               <a
                 className="series-button"
-                href={hasReading ? defaultReaderPath() : "/map"}
+                href="/map"
               >
-                {hasReading ? "Start reading" : "Explore the town"}{" "}
+                Explore the town{" "}
                 <span aria-hidden="true">→</span>
               </a>
               <a href="#library">Discover the books ↓</a>
@@ -66,6 +66,12 @@ export function ChronicleShell() {
             </span>
           </a>
         </section>
+        <nav className="travelogue-directory" aria-label="Visitor guide">
+          <a href="/map"><small>01 · Atlas</small><strong>Explore Rock Springs</strong><span>Interactive town map →</span></a>
+          <a href="#world"><small>02 · Geography</small><strong>Beyond the page</strong><span>Source-derived town exhibit →</span></a>
+          <a href="#library"><small>03 · Library</small><strong>The Chronicles</strong><span>Discover the books →</span></a>
+          <a href="#reader-services"><small>04 · Readers</small><strong>Reader services</strong><span>Publication and access →</span></a>
+        </nav>
         <section
           className="series-library"
           id="library"
@@ -156,6 +162,15 @@ export function ChronicleShell() {
             <a href={defaultReaderPath()}>Continue reading →</a>
           </section>
         )}
+        <section className="travelogue-services" id="reader-services">
+          <p className="eyebrow">Reader services</p>
+          <h2>Your next visit</h2>
+          <div className="travelogue-directory">
+            <a href="#library"><small>Public library</small><strong>Reading editions</strong><span>Browse available writing →</span></a>
+            <div><small>Planned</small><strong>Book purchases</strong><span>Commercial editions are not yet available here.</span></div>
+            <div><small>Planned · Restricted</small><strong>Alpha reader access</strong><span>Authorized PDF access is not yet available here.</span></div>
+          </div>
+        </section>
         <section className="author-connection">
           <div>
             <p className="eyebrow">Behind the stories</p>
