@@ -12,19 +12,11 @@ Read the current `README.md` and this file before repository, deployment, hostin
 - Do not copy private manuscript repositories into this application.
 - Derived files, caches, API responses, maps, and GLBs are never manuscript authority.
 
-## 2. Migration boundary
+## 2. Current development baseline and reversion avoidance
 
-The 2026-09-22 migration follows this order:
+The December 12, 2026 travelogue redesign starts from main commit `8433f787f39656af02ebe4556894fc632797e7b1`. The September migration roadmap is historical context, not an implementation target. Preserve working functionality and existing boundaries; do not restore earlier implementations merely to match old documentation. Compatibility code may remain until replacement behavior is verified. New coupling must not be added.
 
-1. freeze and preserve the working baseline;
-2. isolate Rock Springs from writing-platform internals;
-3. separate Rock Springs Analysis from Reconstruction;
-4. establish a replaceable read-only writing adapter;
-5. migrate that adapter to the Draftworks API;
-6. simplify the website into a consumer;
-7. remove obsolete machinery only after replacement behavior is verified.
-
-During migration, compatibility code may remain temporarily. New coupling must not be added.
+Current product direction: a mobile-first macabre travelogue, manuscript-canon-oriented exhibits, existing interactive geography, book discovery and public samples, future authorized alpha PDF distribution and commercial book access. Public content must be spoiler-reviewed and source-traced; unpublished canon is not automatically public.
 
 Active Rock Springs application/Worker code must consume Draftworks through the runtime API boundary.
 
@@ -61,11 +53,11 @@ Changing hosting provider, DNS, production hostname, Worker identity, Wrangler a
 
 ## 5. Change discipline
 
-- Make the smallest change needed for the active migration stage.
-- Do not mix unrelated redesigns or infrastructure changes into extraction work.
+- Make the smallest change needed for the approved current development objective.
+- Keep presentation redesign separate from extraction work and unrelated infrastructure changes.
 - Prefer compatibility seams before destructive moves.
 - Do not remove an old mechanism until its replacement is verified.
-- Every migration stage must remain recoverable.
+- Every development stage must remain recoverable.
 - Do not hand-edit generated files to make checks pass.
 
 ## 6. Baseline and rollback
