@@ -1,6 +1,6 @@
 import { healthResponse } from "./api/health";
 import { manifestResponse } from "./api/manifest";
-import { publicationResponse } from "./api/draftworks";
+import { publicationResponse } from "./api/publication";
 import {
   collectionResponse,
   contentResponse,

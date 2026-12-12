@@ -1,11 +1,11 @@
-import { requireWritingSnapshot } from "../adapters/writing-source";
+import { requirePublicationSnapshot } from "../adapters/publication-source";
 import type {
   ChronicleEntry,
   PublishedWork,
   PublishedWorkSection,
 } from "./types";
 
-export const publicationPackage = requireWritingSnapshot();
+export const publicationPackage = requirePublicationSnapshot();
 export const publishedChronicles = publicationPackage.collections.chronicles;
 export const publishedWorks = [...publicationPackage.works].sort(
   (left, right) => left.order - right.order,

@@ -18,12 +18,12 @@ export function ChronicleFooter() {
       <details>
         <summary>Publication information</summary>
         <p>
-          Approved working-draft text. Interpretive exhibits are labelled
+          Website-approved reading editions. Interpretive exhibits are labelled
           separately.
         </p>
         <small>
-          Source revision{" "}
-          {publicationPackage.manifest.sourceRevision.slice(0, 12)}
+          Publication release{" "}
+          {publicationPackage.manifest.packageId}
         </small>
       </details>
     </footer>

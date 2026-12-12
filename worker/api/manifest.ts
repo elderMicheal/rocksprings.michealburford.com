@@ -1,11 +1,11 @@
-import { loadPublicationPackage } from "./draftworks";
+import { loadPublicationPackage } from "./publication";
 
 export async function manifestResponse() {
   const publicationPackage = await loadPublicationPackage();
   return Response.json(
     {
       ok: true,
-      state: "ready",
+      state: publicationPackage.works.length ? "ready" : "empty",
       schemaVersion: publicationPackage.schemaVersion,
       packageId: publicationPackage.manifest.packageId,
       sourceRevision: publicationPackage.manifest.sourceRevision,

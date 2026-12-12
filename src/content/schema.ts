@@ -81,7 +81,7 @@ function validateChronicle(
       )
     ) {
       issues.push(
-        label + ".provenance.sourceRef must be a legacy RSC source path or Draftworks document ID",
+        label + ".provenance.sourceRef must be an RSC source path or document ID",
       );
     }
     if (

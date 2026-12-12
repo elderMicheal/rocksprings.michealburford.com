@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "manifest": {
+    "packageId": "rsc-local-empty-v1",
+    "sourceRevision": "local-unpublished",
+    "contentDigest": "no-public-editions",
+    "approvalIds": [],
+    "workCount": 0,
+    "world": {
+      "id": "rock-springs-chronicles",
+      "title": "The Rock Springs Chronicles"
+    },
+    "collections": {
+      "chronicles": 0,
+      "people": 0,
+      "places": 0,
+      "events": 0,
+      "artifacts": 0,
+      "timeline": 0,
+      "media": 0
+    }
+  },
+  "works": [],
+  "collections": {
+    "chronicles": [],
+    "people": [],
+    "places": [],
+    "events": [],
+    "artifacts": [],
+    "timeline": [],
+    "media": []
+  },
+  "relationships": [],
+  "withdrawn": []
+}

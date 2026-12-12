@@ -1,85 +1,16 @@
-# Current Architecture
+# Standalone Rock Springs architecture
 
-## Core rule
-
-**Write once. Draftworks provides structured access. Consumers decide what to do with it.**
-
-Rock Springs is a consumer.
-
-## Authority and responsibility
+Rock Springs and Draftworks/Writing Monitor are independent applications. The website is not a consumer of the writing platform. An optional widget is an isolated presentation embed; its failure may affect only the widget. Ordinary outbound links are not runtime dependencies.
 
 ```text
-micheal-writes
-    |
-    v
-Draftworks
-    |- Telemetry
-    |- Library
-    |- Read-only API
-    '- Editorial Tools
-          |
-          +--------------------+
-          |                    |
-          v                    v
-Writing Monitor        Rock Springs Toolchain
-web + desktop              |
-                           |- Analysis
-                           '- Reconstruction
-                                  |
-                                  v
-                         Rock Springs Website
+Website-owned release + exhibits + assets
+    -> React website + same-origin Worker
+    -> Cloudflare custom domain
+
+Writing Monitor (separate app)
+    -> optional isolated widget
 ```
 
-## Rock Springs application boundary
+The Worker and browser fallback use src/content/site-publication.json, with the existing local reader schema and endpoints. There is no external manuscript request, automatic import, or stale browser publication cache. Current reading releases are empty until explicitly approved. Historical fixture and reviewed map provenance are not active public releases.
 
-The Rock Springs website may consume:
-
-- permitted writing content and metadata from Draftworks;
-- maps, GLBs, scene data, and other derived assets from the Rock Springs Toolchain.
-
-The website should not own:
-
-- manuscript parsing;
-- general publication eligibility for the writing platform;
-- direct Writing repository synchronization;
-- evidence extraction;
-- spatial interpretation;
-- GLB generation.
-
-## Draftworks runtime consumption
-
-Draftworks API v1 is the active writing-data boundary.
-
-The Worker fetches Draftworks server-side in `worker/api/draftworks.ts`, converts generic Draftworks resources into the Rock Springs reader model, and exposes that adapted model at `/api/publication`.
-
-The browser initializes `src/adapters/writing-source.ts` from the same-origin publication endpoint before loading the React application.
-
-The Worker keeps a short in-memory cache and may serve its last valid package during a temporary Draftworks failure. The browser may similarly use its last valid public package as a resilience cache.
-
-The legacy generated package is no longer runtime authority.
-
-## Toolchain boundary
-
-Rock Springs Analysis and Reconstruction are specialized consumers, not Draftworks components.
-
-See `docs/RSC_TOOLCHAIN.md`.
-
-## Hosting
-
-The architecture migration does not change the production hosting model. The React application and same-origin Worker remain one Cloudflare Worker deployment.
-
-
-## Presentation adapters
-
-The website must not know the storage layout of upstream/derived data.
-
-Current presentation seams:
-
-- `src/adapters/writing-source.ts` — transitional writing-data boundary.
-- `src/adapters/rock-springs-toolchain.ts` — website-facing boundary for map/scene outputs.
-
-`npm run boundary:check` enforces these seams and prevents presentation/Worker code from reaching around them.
-
-## Public presentation
-
-The author site and Rock Springs share a navy, cool-white, blue, and restrained amber visual system. The Rock Springs front page presents the series, approved book library, and existing source-derived town exhibit. Reader routes and the publication API remain unchanged. When no works are approved in the API, the site displays a publication-pending state and links to public writing progress.
+The build uses local checked-in inputs and independent deployment. Maps and models remain site assets; toolchain reads explicit local inputs only. No cross-repository workflows or credentials. Health reports site availability and local release state separately.

@@ -1,4 +1,4 @@
-import { loadPublicationPackage } from "./draftworks";
+import { loadPublicationPackage } from "./publication";
 import {
   collectionNames,
   type CollectionName,

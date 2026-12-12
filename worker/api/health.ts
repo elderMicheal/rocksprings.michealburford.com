@@ -1,4 +1,4 @@
-import { loadPublicationPackage } from "./draftworks";
+import { loadPublicationPackage } from "./publication";
 
 export async function healthResponse() {
   try {
@@ -8,7 +8,7 @@ export async function healthResponse() {
       app: "rocksprings.michealburford.com",
       version: "0.1.0",
       service: "worker-api",
-      contentService: "ready",
+      contentService: publication.works.length ? "ready" : "empty",
       contentPackage: publication.manifest.packageId,
       sourceRevision: publication.manifest.sourceRevision,
     });

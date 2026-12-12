@@ -89,7 +89,7 @@ export function ChronicleShell() {
             <p>
               Read the published working drafts.
               <br />
-              New writing appears as it is shared.
+              New editions appear when approved for this website.
             </p>
           </div>
           <div className="series-books">
@@ -126,8 +126,7 @@ export function ChronicleShell() {
           </div>
           {!publishedWorks.length && (
             <p className="library-empty">
-              Public reading editions are being prepared. Follow the Writing
-              Monitor for the latest progress.
+              Public reading editions are being prepared. Explore the town and return for future releases.
             </p>
           )}
         </section>

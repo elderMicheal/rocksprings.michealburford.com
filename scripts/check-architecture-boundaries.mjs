@@ -1,92 +1,22 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-
-const projectRoot = fileURLToPath(new URL("..", import.meta.url));
-const scanRoots = ["src", "worker", "scripts", "transitional"];
-const allowed = new Map([
-  [
-    "src/adapters/writing-source.ts",
-    ["content/generated/publication-package.json"],
-  ],
-  [
-    "src/adapters/rock-springs-toolchain.ts",
-    ["scene-data/", "/assets/scenes/jackies-window/scene-manifest.json"],
-  ],
-  [
-    "transitional/writing-adapter/audit-rsc-source.mjs",
-    ["RSC_WRITING_ROOT", "Obsidian Vaults"],
-  ],
-  [
-    "transitional/writing-adapter/build-publication.mjs",
-    ["RSC_WRITING_ROOT", "Obsidian Vaults"],
-  ],
-  [
-    "scripts/check-phase-2-integrity.mjs",
-    [
-      "content/generated/publication-package.json",
-      "scene-data/",
-      "/assets/scenes/jackies-window/scene-manifest.json",
-    ],
-  ],
-]);
-
-const forbidden = [
-  {
-    token: "content/generated/publication-package.json",
-    reason: "writing data must enter application code through src/adapters/writing-source.ts",
-  },
-  {
-    token: "scene-data/",
-    reason: "website code must consume Rock Springs Toolchain outputs through src/adapters/rock-springs-toolchain.ts",
-  },
-  {
-    token: "/assets/scenes/jackies-window/scene-manifest.json",
-    reason: "scene asset locations belong behind src/adapters/rock-springs-toolchain.ts",
-  },
-  {
-    token: "RSC_WRITING_ROOT",
-    reason: "direct Writing-repository access is confined to transitional/writing-adapter",
-  },
-  {
-    token: "Obsidian Vaults",
-    reason: "direct Writing-repository filesystem knowledge is confined to transitional/writing-adapter",
-  },
-];
-
-function filesUnder(directory) {
-  const absolute = join(projectRoot, directory);
-  const results = [];
-  for (const entry of readdirSync(absolute)) {
-    const path = join(absolute, entry);
-    if (statSync(path).isDirectory()) {
-      results.push(...filesUnder(relative(projectRoot, path)));
-    } else if (/\.(?:ts|tsx|mjs)$/.test(entry)) {
-      results.push(path);
-    }
-  }
-  return results;
-}
-
+const root = fileURLToPath(new URL("..", import.meta.url));
 const violations = [];
-for (const root of scanRoots) {
-  for (const absolutePath of filesUnder(root)) {
-    const path = relative(projectRoot, absolutePath).replaceAll("\\", "/");
-    if (path === "scripts/check-architecture-boundaries.mjs") continue;
-    const source = readFileSync(absolutePath, "utf8");
-    const permitted = allowed.get(path) ?? [];
-
-    for (const rule of forbidden) {
-      if (!source.includes(rule.token) || permitted.includes(rule.token)) continue;
-      violations.push(`${path}: ${rule.reason}`);
-    }
+function scan(dir) {
+  for (const entry of readdirSync(join(root, dir))) {
+    const path = join(dir, entry);
+    if (statSync(join(root, path)).isDirectory()) { scan(path); continue; }
+    if (!/\.(?:ts|tsx|mts|mjs|js|css)$/.test(path)) continue;
+    const name = path.replaceAll("\\", "/");
+    if (name === "scripts/check-architecture-boundaries.mjs") continue;
+    const source = readFileSync(join(root, path), "utf8");
+    const forbidden = [/draftworks-source/i, /api\/draftworks/i, /michealburford\.com\/api\/v1/i, /DRAFTWORKS_API_BASE_URL/, /RSC_WRITING_ROOT/, /Obsidian Vaults/, /micheal-writes/i, /transitional\/writing-adapter/];
+    if (forbidden.some(rule => rule.test(source))) violations.push(name + ": external writing-system coupling");
+    if (source.includes("content/generated/publication-package.json") && name !== "scripts/check-phase-2-integrity.mjs") violations.push(name + ": historical package is not a live release");
+    if (name.startsWith("src/") && name !== "src/adapters/rock-springs-toolchain.ts" && (source.includes("scene-data/") || source.includes("/assets/scenes/jackies-window/scene-manifest.json"))) violations.push(name + ": use the local map adapter");
   }
 }
-
-if (violations.length > 0) {
-  console.error("Architecture boundary check failed:");
-  for (const violation of violations) console.error(`- ${violation}`);
-  process.exit(1);
-}
-
-console.log("Architecture boundaries are intact.");
+for (const dir of ["src", "worker", "scripts", "toolchain"]) scan(dir);
+if (violations.length) { console.error(violations.join("\n")); process.exit(1); }
+console.log("Standalone website boundaries are intact.");

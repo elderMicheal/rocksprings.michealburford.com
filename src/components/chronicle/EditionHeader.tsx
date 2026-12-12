@@ -34,10 +34,10 @@ export function EditionHeader({
           href={
             publishedWorks.length
               ? defaultReaderPath()
-              : "https://www.michealburford.com/#writing-monitor"
+              : "/#library"
           }
         >
-          {publishedWorks.length ? "Start reading →" : "Follow the writing ↗"}
+          {publishedWorks.length ? "Start reading →" : "Discover the books ↓"}
         </a>
       </nav>
     </header>

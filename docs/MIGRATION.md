@@ -1,3 +1,7 @@
+# HISTORICAL RECORD — superseded December 12, 2026
+
+The architecture below is no longer an implementation target. The standalone architecture in AGENTS.md and ARCHITECTURE.md supersedes all old coupling requirements. Preserve archive references for recovery only.
+
 # Draftworks / Rock Springs Migration
 
 ## Baseline freeze — 2026-09-22
