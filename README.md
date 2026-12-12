@@ -16,7 +16,7 @@ The target system has three separate concerns:
 
 The canonical manuscript source remains `elderMicheal/micheal-writes`.
 
-## Migration status
+## Development status
 
 A controlled architecture migration began on 2026-09-22.
 
@@ -26,7 +26,7 @@ The pre-migration state is frozen in the archive branch:
 
 Exact baseline and rollback revisions are recorded in [docs/MIGRATION.md](docs/MIGRATION.md).
 
-The active migration begins by isolating Rock Springs-specific behavior before Draftworks is restructured.
+The December 2026 redesign starts from main commit `8433f787f39656af02ebe4556894fc632797e7b1`. The September roadmap is historical, not an implementation target. The current objective is a mobile-first macabre travelogue with interactive geography, spoiler-reviewed exhibits, book discovery and public reading. Commercial and authorized alpha access remain future features. Preserve existing runtime boundaries and working functionality.
 
 ## Writing boundary
 
@@ -55,7 +55,7 @@ See [docs/RSC_TOOLCHAIN.md](docs/RSC_TOOLCHAIN.md).
 
 ## Production
 
-Production remains unchanged during this migration:
+Production hosting remains unchanged:
 
 - Hostname: `rocksprings.michealburford.com`
 - Cloudflare Worker: `rocksprings-michealburford-com`
