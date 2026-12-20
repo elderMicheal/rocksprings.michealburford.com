@@ -51,3 +51,37 @@ test('cinematic opens the ledger, library and invitation gate',async({page,reque
   expect(await gated.text()).toContain('Reader admission is not configured yet');
   expect(errors).toEqual([]);
 });
+
+test('release acceptance: ledger consumes live public Draftworks through the Worker',async({page,request},testInfo)=>{
+  // Release-only upstream check. Regular regression tests remain deterministic.
+  test.skip(testInfo.project.name!=='desktop'||process.env.GITHUB_REF_NAME!=='release/teaser-20261219','Live upstream check is specific to this release acceptance.');
+  const response=await request.get('/api/publication',{timeout:20000});
+  expect(response.status()).toBe(200);
+  const data=await response.json();
+  expect(data.schemaVersion).toBe(1);
+  expect(data.metrics).not.toBeNull();
+  expect(data.activity).not.toBeNull();
+  expect(data.works).not.toBeNull();
+  for(const key of ['words','pages','documents']){
+    expect(typeof data.metrics.totals[key]).toBe('number');
+    expect(data.metrics.totals[key]).toBeGreaterThan(0);
+  }
+  expect(Array.isArray(data.activity.days)).toBe(true);
+  expect(data.activity.days.length).toBeGreaterThan(0);
+  expect(Array.isArray(data.works.works)).toBe(true);
+  console.log('Live Draftworks aggregate:',JSON.stringify({totals:data.metrics.totals,updatedAt:data.metrics.updatedAt,recordedDays:data.activity.days.length,publicWorks:data.works.works.length}));
+  // No response interception: the browser uses the real same-origin Worker API.
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  const portal=page.locator('.ritual-panel');
+  await expect(portal).toBeEnabled({timeout:40000});
+  const publicationResponse=page.waitForResponse(r=>r.url().endsWith('/api/publication')&&r.request().method()==='GET');
+  await portal.click();
+  const live=await publicationResponse;
+  expect(live.status()).toBe(200);
+  const shown=await live.json();
+  await expect(page.getByText(shown.metrics.totals.words.toLocaleString('en-US'),{exact:true})).toBeVisible({timeout:10000});
+  await expect(page.getByText(/Live Draftworks/)).toBeVisible();
+  expect(await page.locator('.ledger-bars i').count()).toBe(shown.activity.days.length);
+  await page.screenshot({path:testInfo.outputPath('live-ledger.png')});
+});
