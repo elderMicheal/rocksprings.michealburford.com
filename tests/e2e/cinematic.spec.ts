@@ -56,6 +56,21 @@ test('release acceptance: ledger consumes live public Draftworks through the Wor
   // Release-only upstream check. Regular regression tests remain deterministic.
   test.skip(testInfo.project.name!=='desktop'||process.env.GITHUB_REF_NAME!=='release/teaser-20261219','Live upstream check is specific to this release acceptance.');
   const response=await request.get('/api/publication',{timeout:20000});
+  if(response.status()!==200){
+    // Distinguish an upstream HTTP redirect or rejection from a Worker-runtime failure.
+    for(const host of ['www.michealburford.com','michealburford.com']){
+      for(const resource of ['metrics','activity','works']){
+        const url='https://'+host+'/api/v1/'+resource+'.json';
+        try{
+          const probe=await request.get(url,{timeout:10000,maxRedirects:0,headers:{accept:'application/json'}});
+          const h=probe.headers();
+          let redirect='';
+          if(h.location){const target=new URL(h.location,url);redirect=target.origin+target.pathname;}
+          console.log('Draftworks upstream probe',JSON.stringify({host,resource,status:probe.status(),type:h['content-type'],redirect}));
+        }catch(error){console.log('Draftworks upstream probe failed',host,resource,String(error).split('\n')[0]);}
+      }
+    }
+  }
   expect(response.status()).toBe(200);
   const data=await response.json();
   expect(data.schemaVersion).toBe(1);
