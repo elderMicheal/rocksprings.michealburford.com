@@ -9,3 +9,5 @@ dist/
 *.log
 src/generated/
 generated-public/
+test-results/
+playwright-report/
