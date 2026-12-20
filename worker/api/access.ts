@@ -12,7 +12,7 @@ export async function authorized(request:Request,env:AccessEnv,fetcher:typeof fe
     if(h.alg!=='RS256'||typeof h.kid!=='string'||c.iss!==team||!Array.isArray(c.aud)||!c.aud.includes(aud)||
       typeof c.exp!=='number'||c.exp<=now||typeof c.iat!=='number'||c.iat>now+60||
       (c.nbf!==undefined&&(typeof c.nbf!=='number'||c.nbf>now))||typeof c.email!=='string'||!c.email.includes('@'))return false;
-    const response=await fetcher(team+'/cdn-cgi/access/certs',{redirect:'error',signal:AbortSignal.timeout(5000)});
+    const response=await fetcher(team+'/cdn-cgi/access/certs',{redirect:'manual',signal:AbortSignal.timeout(5000)});
     if(!response.ok)return false;
     const jwks=await response.json() as {keys?:Array<JsonWebKey & {kid?:string}>};
     const jwk=jwks.keys?.find(k=>k.kid===h.kid&&k.kty==='RSA');if(!jwk)return false;
