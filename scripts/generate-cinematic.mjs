@@ -1,0 +1,36 @@
+import { readFile, mkdir, writeFile, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+const source=await readFile('reference/teaser-12.html');
+const hash=createHash('sha256').update(source).digest('hex');
+if(hash!=='a365e104c81bcf4165add3e4e2943b79441b6db8dad68ee42d8f0c6a5944879c')throw Error('Unexpected cinematic reference checksum');
+await rm('src/generated',{recursive:true,force:true});
+await rm('generated-public',{recursive:true,force:true});
+await mkdir('src/generated',{recursive:true});
+await mkdir('generated-public/cinematic',{recursive:true});
+const assets=new Map();
+const html=source.toString().replace(/data:image\/(png|webp);base64,([\w+/=]+)/g,(_,ext,data)=>{
+  const bytes=Buffer.from(data,'base64'),name=createHash('sha256').update(bytes).digest('hex')+'.'+ext;
+  assets.set(name,bytes);return '/cinematic/'+name;
+});
+await Promise.all([...assets].map(([name,bytes])=>writeFile('generated-public/cinematic/'+name,bytes)));
+const styles=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(m=>m[1]);
+const script=html.match(/<script\b[^>]*>([\s\S]*?)<\/script>/);
+const markup=html.match(/<main\b[\s\S]*?<\/main>/);
+if(styles.length!==6||!script||!markup)throw Error('Unexpected prototype structure');
+let engine=script[1];
+const replace=(start,end,replacement)=>{
+ const a=engine.indexOf(start),b=engine.indexOf(end,a+start.length);
+ if(a<0||b<0)throw Error('Prototype integration boundary not found: '+start);
+ engine=engine.slice(0,a)+replacement+engine.slice(b);
+};
+replace('const readerPages=','let readerIndex=','const readerPages=[["The Author’s Ledger",""],["The Library",""],["The Inner Circle",\x60<h3>Alpha readers</h3><p>Invitation-only access via email PIN.</p><a class="secure-link" href="/inner-circle">Enter the Inner Circle</a><p class="muted">Reader editions are not released yet.</p>\x60]];');
+replace("const draftworksBase","const dw =", "import { loadPublication } from '../adapters/writing-source.ts';\n");
+engine=engine.replace("status:'Not yet connected'","status:'Waiting for Draftworks'");
+replace(' const chart=',' const library='," const chart=bars.length?bars.map(d=>\x60<i title=\"\x24{escDW(d.date)}: \x24{numDW(d.value)} words\" style=\"height:\x24{d.value/max*100}%\"></i>\x60).join(''):'';\n");
+engine=engine.replace('31 chapters · Three parts (snapshot)','Reader editions pending').replace('Reader editions not connected.','Invitation-only access.').replace('Enter the Reading Room','Alpha reader access');
+engine=engine.replace("snapshot?'Jackie’s Window · December 18 snapshot':'Draftworks · aggregate writing totals'","'Draftworks · aggregate writing totals'").replace("snapshot?'79,640':numDW(words)","numDW(words)").replace("snapshot?'192':numDW(pages)","numDW(pages)").replace("snapshot?'31':'—'","numDW(t.documents)").replace('Chapters</div>','Documents</div>').replace("snapshot?'5h 19m':'—'","'—'").replace("bars.length?'Recorded activity':'Illustrative activity'","'Recorded activity'").replace("bars.length?'Recorded writing days':'Illustrative chart · not live'","bars.length?'Recorded writing days':'No writing activity available'").replace("numDW(Array.isArray(w.documentIds)?w.documentIds.length:Array.isArray(w.documents)?w.documents.length:null)","''").replace(' · ${\'\'} documents','');
+replace('async function refreshDW()','document.getElementById(\'reader-body\').addEventListener(\'click\',e=>{if(e.target.closest(\'[data-refresh-dw]\'))',"async function refreshDW(){if(dw.busy)return;dw.busy=true;dw.status='Connecting to Draftworks…';renderDW();try{const data=await loadPublication();dw.metrics=data.metrics;dw.activity=data.activity;dw.works=data.works;const count=[dw.metrics,dw.activity,dw.works].filter(Boolean).length;dw.status=count===3?'Live Draftworks · '+new Date().toLocaleTimeString():'Partial Draftworks connection';}catch{dw.metrics=dw.activity=dw.works=null;dw.status='Draftworks unavailable';}finally{dw.busy=false;renderDW();}}\n");
+await writeFile('src/generated/engine.js',engine);
+await writeFile('src/generated/teaser.html',markup[0].replace('The Inner Circle · Preview','The Inner Circle').replace(' · Margins','').replace('Inner Circle entrance preview — reader access is not connected yet.','Invitation-only reader access.'));
+await writeFile('src/generated/teaser.css',styles.join('\n')+'\n.secure-link{display:inline-block;color:#392c1c;border:1px solid #8e7953;padding:.6em;text-decoration:none;font-weight:bold}.secure-link:focus-visible{outline:2px solid #436b51}');
+console.log('Generated cinematic assets:',assets.size);

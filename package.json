@@ -4,7 +4,12 @@
   "description": "Production: https://rocksprings.michealburford.com/",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "generate": "node scripts/generate-cinematic.mjs",
+    "dev": "npm run build && wrangler dev --local --ip 127.0.0.1",
+    "build": "npm run generate && vite build",
+    "check": "npm run generate && tsc --noEmit && node --experimental-strip-types --test tests/*.test.ts",
+    "test": "npm run check",
+    "deploy": "npm run build && wrangler deploy"
   },
   "repository": {
     "type": "git",

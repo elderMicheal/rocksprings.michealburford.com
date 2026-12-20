@@ -7,3 +7,5 @@ dist/
 .dev.vars.*
 *.local
 *.log
+src/generated/
+generated-public/

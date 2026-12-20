@@ -2,14 +2,33 @@
 
 Production: https://rocksprings.michealburford.com/
 
-## Current state
+## Release candidate
 
-The owner intentionally retired the legacy website in the Zero Day reset. The current interim site is a static Coming Soon page in `public/`. The cinematic replacement is under development separately. Do not restore the retired application as part of teaser work.
+The Zero Day baseline (static Coming Soon page in `public/index.html`) and approved cinematic Version 12 reference remain intact. The release candidate builds a React shell around the original cinematic engine; the deterministic generator verifies the original SHA-256 and extracts its existing art into separate local assets without re-encoding. The original HTML is reference material only, not a deployed file. No legacy application was restored.
+
+- Public cinematic introduction, coven entrance, author’s ledger and ten-cover library.
+- Same-origin `/api/publication` consumes only public Draftworks aggregate metrics, recorded writing activity and catalog titles via `worker/api/draftworks.ts`. No manuscript prose or snapshot statistics are included. Missing resources are displayed as unavailable.
+- Invitation-only `/inner-circle` is a Worker route, not a static asset; it requires a valid Cloudflare Access application JWT. No manuscript or feedback submission functionality is included in this release.
+
+## Local validation
+
+Node 22.22.2 or newer compatible Node 22; use the committed lockfile:
+
+```sh
+npm ci
+npm run check
+npm run build
+npm run dev
+```
+
+Open http://127.0.0.1:8787/. The development command builds and serves the assets and the Worker together. The local admission route deliberately fails closed without Access configuration. No local authentication bypass exists.
+
+## Access and acceptance
+
+See [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md). The deployment must not proceed before the owner accepts the visual candidate and the Cloudflare Access policy has been verified. The secure route has no content to disclose until reader editions are separately approved.
 
 ## Operating policy
 
-Read [AGENTS.md](AGENTS.md) before changes. Cloudflare Worker `rocksprings-michealburford-com` and `wrangler.jsonc` remain the production hosting and routing authority. GitHub Pages is not a deployment target. The normal release contract remains `npm ci`, repository validation, `npm run build`, `npm run deploy`, and public health verification. The Zero Day reset removed the npm application and release tooling; these prerequisites must be restored before a compliant release.
+Read [AGENTS.md](AGENTS.md) before changes. The existing Cloudflare Worker `rocksprings-michealburford-com` and `wrangler.jsonc` remain authoritative; no DNS, hostname or Worker identity changes are part of this release. GitHub Pages is not a deployment target. Normal production deployment is `npm run deploy`, after the required clean-checkout validation sequence and explicit owner approval. Verify both public root and `/api/health` after deployment.
 
-The rebuilt site will sell books, provide alpha-reader access, and immerse visitors in Rock Springs. Manuscripts remain authoritative in `elderMicheal/micheal-writes`; the website consumes writing through Draftworks rather than becoming a manuscript authority.
-
-Historical application and documentation are recoverable at commit `8433f787f39656af02ebe4556894fc632797e7b1`.
+Manuscripts remain authoritative in `elderMicheal/micheal-writes`; the site consumes writing through Draftworks. Historical application and documentation are recoverable at commit `8433f787f39656af02ebe4556894fc632797e7b1`.
