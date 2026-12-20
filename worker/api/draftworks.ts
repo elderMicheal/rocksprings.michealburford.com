@@ -10,8 +10,9 @@ function days(rows:unknown){
 export async function publication(fetcher:typeof fetch=fetch){
   async function read(key:string){
     try{const r=await fetcher(BASE+key+'.json',{headers:{accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(8000)});
-      if(!r.ok)return null;const d=object(await r.json());return d.schemaVersion===1?d:null;
-    }catch{return null;}
+      if(!r.ok){console.warn('Draftworks resource HTTP failure',key,r.status);return null;}
+      const d=object(await r.json());if(d.schemaVersion!==1){console.warn('Draftworks unsupported schema',key);return null;}return d;
+    }catch(error){console.warn('Draftworks resource request failure',key,error instanceof Error?error.message:'Unknown error');return null;}
   }
   const [m,a,w]=await Promise.all(['metrics','activity','works'].map(read));
   const t=object(m?.totals);
