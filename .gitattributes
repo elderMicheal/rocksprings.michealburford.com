@@ -1,0 +1,3 @@
+# The cinematic generator verifies the original artwork's exact SHA-256.
+# Preserve every byte on Windows as well as Linux; no CRLF conversion.
+reference/teaser-12.html -text
