@@ -11,3 +11,5 @@ src/generated/
 generated-public/
 test-results/
 playwright-report/
+.browsers/
+.local-config/
