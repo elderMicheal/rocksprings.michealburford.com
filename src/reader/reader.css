@@ -1,0 +1,19 @@
+/* Reading geometry adapted from the retired PublicationReader; colors match the Inner Circle. */
+.alpha-reader { min-height:100svh; background:#e0d1a8; color:#302b20; padding:clamp(1rem,4vw,3.5rem); font-family:Georgia,serif; }
+.alpha-reader>header,.alpha-reader>nav,.alpha-reader>p,.alpha-reader>details,.alpha-reader>h2 { max-width:72rem; margin-inline:auto; }
+.alpha-reader button { font:inherit; color:inherit; background:#f1e5c5; border:1px solid #8e7953; padding:.65rem; margin:.25rem; cursor:pointer; }
+.alpha-reader button:disabled { opacity:.5; cursor:default; }
+.alpha-reader button:focus-visible,.alpha-reader a:focus-visible { outline:3px solid #436b51; outline-offset:3px; }
+.chapter-list { line-height:1.8; padding-left:1.5rem; }
+.chapter-reader { max-width:72rem; margin-inline:auto; padding-top:1rem; }
+.chapter-reader>header { border-block:1px solid #8e7953; padding:1.5rem 0; text-align:center; margin-bottom:2rem; }
+.chapter-prose { width:min(100%,68ch); margin-inline:auto; line-height:1.82; overflow-wrap:break-word; }
+.chapter-prose p { margin:0 0 1.45em; white-space:pre-line; }
+.chapter-prose hr { width:30%; margin:2rem auto; border:0; border-top:1px solid #8e7953; }
+.chapter-navigation { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; border-block:1px solid #8e7953; margin-top:3rem; padding:1rem 0; }
+.comparison { white-space:pre-wrap; }
+.comparison ins { background:#c6ddba; text-decoration:underline; }
+.comparison del { background:#ecd1c8; text-decoration:line-through; }
+.change-key { font-size:.9rem; }
+.alpha-reader aside { max-width:68ch; margin:1rem auto; border:1px solid #8e7953; padding:1rem; }
+@media(max-width:35rem) { .chapter-navigation button { flex:1 1 100%; } }

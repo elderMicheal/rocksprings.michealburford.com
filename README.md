@@ -8,7 +8,7 @@ The Zero Day baseline (static Coming Soon page in `public/index.html`) and appro
 
 - Public cinematic introduction, coven entrance, author’s ledger and ten-cover library.
 - Same-origin `/api/publication` consumes only public Draftworks aggregate metrics, recorded writing activity and catalog titles via `worker/api/draftworks.ts`. No manuscript prose or snapshot statistics are included. Missing resources are displayed as unavailable.
-- Invitation-only `/inner-circle` is a Worker route, not a static asset; it requires a valid Cloudflare Access application JWT. No manuscript or feedback submission functionality is included in this release.
+- Invitation-only `/inner-circle` serves the text reader after Cloudflare Access admission. DraftWorks supplies private JSON; reading position, completed text and change reviews stay in the reader's browser. See [reader connection and deployment](docs/ALPHA-READER.md).
 
 ## Local validation
 

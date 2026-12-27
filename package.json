@@ -25,6 +25,7 @@
   "homepage": "https://github.com/elderMicheal/rocksprings.michealburford.com#readme",
   "private": true,
   "dependencies": {
+    "diff": "^10.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
